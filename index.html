@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04070d">
+<meta name="color-scheme" content="dark">
+<title>Merry Christmas 2026 · A Little Magic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#f4d79a;--red:#a3182f;--deep:#6d0d20;--snow:#eef5ff;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--snow);font:300 16px/1.7 Manrope,system-ui,sans-serif;text-align:center;overflow-x:hidden;background:#04070d linear-gradient(#04070de6,#04070df7),url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85") center/cover fixed}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{padding:22px;color:var(--gold);letter-spacing:.2em;font-size:11px;text-transform:uppercase}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;line-height:1}
+h1{font-size:clamp(44px,9vw,92px);color:var(--gold);text-shadow:0 0 30px #f4d79a88}
+h2{font-size:clamp(32px,6vw,52px)}
+.stage{display:grid;grid-template-columns:1fr minmax(240px,340px) 1fr;align-items:end;max-width:1100px;margin:auto;height:380px}
+.tree{width:100%;height:360px}
+.scene{perspective:900px;height:340px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit}
+.gift{--s:160px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.face,.lid i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),linear-gradient(135deg,var(--red),var(--deep));box-shadow:inset 0 0 30px #0006}
+.f1{transform:translateZ(80px)}.f2{transform:rotateY(90deg) translateZ(80px)}.f3{transform:rotateY(180deg) translateZ(80px)}.f4{transform:rotateY(-90deg) translateZ(80px)}.f5{transform:rotateX(-90deg) translateZ(80px)}
+.lid{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.3,1.4,.4,1)}
+.lid i{height:36px;inset:-8px -8px auto}
+.lid .f1{transform:translateZ(88px)}.lid .f2{transform:rotateY(90deg) translateZ(88px)}.lid .f3{transform:rotateY(180deg) translateZ(88px)}.lid .f4{transform:rotateY(-90deg) translateZ(88px)}
+.lid .top{height:176px;top:-96px;transform:rotateX(90deg)}
+.lid b{position:absolute;left:50%;top:-55px;width:52px;height:34px;margin-left:-52px;border:9px solid var(--gold);border-radius:50% 50% 0;transform:rotate(18deg)}
+.lid b+b{margin-left:0;border-radius:50% 50% 50% 0;transform:rotate(-18deg)}
+.open .lid{transform:translateY(-120px) rotateX(-28deg) rotateZ(14deg)}
+.glow{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(#fff6d5,#f4d79a55 45%,transparent 70%);transform:rotateX(90deg) scale(0);transition:1.2s}
+.open .glow{transform:translateY(-70px) scale(2)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.shake{animation:shake .5s}
+@keyframes shake{25%{translate:-12px;rotate:-4deg}75%{translate:12px;rotate:4deg}}
+.panel{width:min(92%,640px);margin:26px auto;padding:30px 22px;border:1px solid #fff3;border-radius:32px;background:#070d18d9;backdrop-filter:blur(14px);box-shadow:0 0 60px #f4d79a22}
+.timer{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.timer div{flex:1;max-width:90px;padding:10px 0;border-radius:40% 60% 55% 45%/55% 45% 55% 45%;background:#f4d79a18;animation:liquid 6s ease-in-out infinite alternate;font-size:11px}
+.timer strong{display:block;font:500 34px var(--serif);color:var(--gold)}
+@keyframes liquid{50%{border-radius:60% 40% 45% 55%/45% 60% 40% 55%}to{border-radius:45% 55% 65% 35%/60% 40% 60% 40%}}
+#wish{display:none}
+#wish.show{display:block;animation:rise 1.2s .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotateX(25deg)}}
+@keyframes flow{to{background-position:-250% 0}}
+.traditions{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1000px;margin:18px auto 20px;padding:0 18px;perspective:1000px}
+.trad{padding:28px 20px;border-radius:26px;border:1px solid #fff2;background:linear-gradient(160deg,#0d1a2ecc,#05090fcc);transition:transform .25s,box-shadow .25s}
+.trad span{font-size:52px;filter:drop-shadow(0 0 14px var(--gold))}
+.trad h3{font:500 27px var(--serif);color:var(--gold);margin:8px 0}
+footer{padding:20px;font-size:12px;opacity:.7}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:700px){.stage{grid-template-columns:1fr 1fr;height:auto}.scene{grid-column:1/-1;grid-row:1}.tree{height:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.traditions{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.traditions{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 18px}.trad{flex:0 0 75%;scroll-snap-align:center}}
+section.block{max-width:900px;margin:0 auto;padding:24px 20px}
+section.block p{margin:10px 0}
+.words span{display:inline-block;opacity:0;transform:translateY(35px) rotateX(80deg);filter:blur(8px);transition:.8s;transition-delay:calc(var(--i)*70ms)}
+.words.in span{opacity:1;transform:none;filter:none}
+.reveal{opacity:0;transform:translateY(50px);transition:1s}
+.reveal.in{opacity:1;transform:none}
+.shine{background:linear-gradient(100deg,var(--gold) 40%,#fff 50%,var(--gold) 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 4s linear infinite}
+.story{margin:12px auto;padding:8px 20px;border-left:2px solid var(--gold);text-align:left;max-width:640px}
+.story strong{display:block;font:500 40px var(--serif);color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.words span,.reveal{opacity:1;transform:none;filter:none}}
+
+.panel.opened{background:none;border:0;box-shadow:none;backdrop-filter:none;margin-top:10px;padding:16px 22px}
+#wish h2{font-size:clamp(48px,9vw,76px);text-shadow:0 0 28px #f4d79a66}
+#wish p{max-width:34em;margin:20px auto;font-size:17px;line-height:1.9}
+#wish.show{animation:none}
+#wish.show>*{animation:soft 1.6s cubic-bezier(.22,1,.36,1) both}
+#wish.show>:nth-child(1){animation-delay:.5s}#wish.show>:nth-child(2){animation-delay:.9s}#wish.show>:nth-child(3){animation-delay:1.3s}#wish.show>:nth-child(4){animation-delay:1.7s}
+@keyframes soft{from{opacity:0;transform:translateY(18px)}}
+.words span{transform:translateY(16px);filter:none;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*90ms)}
+.reveal{transform:translateY(20px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.words span,.reveal{opacity:1;transform:none}}
+
+.ch{opacity:0;display:inline-block}
+#wish.show .ch{animation:ink .6s ease forwards;animation-delay:calc(var(--i)*30ms + 1.4s)}
+@keyframes ink{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#wish .sign{display:flex;align-items:center;justify-content:center;gap:12px;font:italic 30px var(--serif);color:var(--gold);white-space:nowrap}
+#wish.show .sign .ch{animation:ink .6s ease forwards,glint 3s ease-in-out infinite;animation-delay:calc(var(--i)*30ms + 1.4s),calc(var(--i)*90ms)}
+@keyframes glint{50%{color:#fff;text-shadow:0 0 14px #ffe39a}}
+.sign svg{width:28px;height:28px;flex:none;filter:drop-shadow(0 0 8px #f4d79a)}
+.star{animation:twinkle 2.4s ease-in-out infinite}
+.bell{transform-origin:50% 10%;animation:ring 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.25) rotate(20deg)}}
+@keyframes ring{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@media(max-width:380px){#wish .sign{font-size:24px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.ch{opacity:1}}
+#type{min-height:3em;font:italic 32px/1.4 var(--serif);color:var(--gold)}
+#type::after{content:"";display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:var(--gold);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header>A little magic · by Swarnaa</header>
+<main>
+<h1 id="title">A surprise awaits</h1>
+<div class="stage">
+  <canvas class="tree" aria-hidden="true"></canvas>
+  <button class="scene" id="box" aria-label="Christmas present">
+    <div class="gift">
+      <div class="glow"></div>
+      <i class="face f1"></i><i class="face f2"></i><i class="face f3"></i><i class="face f4"></i><i class="face f5"></i>
+      <div class="lid"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="top"></i><b></b><b></b></div>
+    </div>
+  </button>
+  <canvas class="tree" aria-hidden="true"></canvas>
+</div>
+<section class="panel">
+  <div id="wait">
+    <p id="status" role="status">Your present opens when Christmas Day begins.</p>
+    <div class="timer">
+      <div><strong id="d">00</strong>days</div><div><strong id="h">00</strong>hours</div><div><strong id="m">00</strong>mins</div><div><strong id="s">00</strong>secs</div>
+    </div>
+  </div>
+  <div id="wish">
+    <h2>Merry Christmas</h2>
+    <p class="typed">May your Christmas be filled with warmth, peace, laughter and beautiful memories. Wishing you a day full of little moments that make you happy.</p>
+    <p class="sign">
+<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffe39a" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.6l-6.4 3.6L7 14 1.7 9l7.2-.9z"/></svg>
+<span class="typed">Wishes from Swarnaa</span>
+<svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4d79a" d="M12 2a1.6 1.6 0 0 1 1.6 1.7C16.8 4.5 18 7.400 18 11c0 4 1.200 5.500 3 7H3c1.800-1.500 3-3 3-7 0-3.600 1.200-6.500 4.400-7.300A1.6 1.6 0 0 1 12 2z"/><circle cx="12" cy="20.5" r="2" fill="#f4d79a"/><path fill="#c42340" d="M12 5L7 2.500v5zm0 0l5-2.500v5z"/></svg>
+</p>
+  </div>
+</section>
+<div id="after" hidden>
+<h2>Little traditions</h2>
+<div class="traditions">
+  <article class="trad"><span>🎄</span><h3>Dressing the tree</h3>Lights first, then the ornaments, and the star right at the end.</article>
+  <article class="trad"><span>🍰</span><h3>Christmas cake</h3>Fruit, nuts and spice, sliced and shared with everyone at the table.</article>
+  <article class="trad"><span>🔔</span><h3>Carols</h3>Familiar songs, sung loudly, even slightly off key.</article>
+  <article class="trad"><span>🧦</span><h3>Stockings</h3>Hung up on Christmas Eve, checked first thing in the morning.</article>
+</div>
+<section class="block">
+<h2 class="words">The night the whole world slows down</h2>
+<p class="reveal">Lights come on in the windows, the kitchen smells of cake, and someone is still wrapping a gift at the last minute. Christmas celebrates the birth of Jesus, and for many people it is also a time to come home and be kind.</p>
+</section>
+<section class="block">
+<h2 class="shine">How it all began</h2>
+<div class="story reveal"><strong>1500s</strong>Decorated Christmas trees take hold in Germany, and the custom later spreads across the world.</div>
+<div class="story reveal"><strong>1843</strong>The first commercial Christmas card is printed in London for Sir Henry Cole.</div>
+<div class="story reveal"><strong>1857</strong>James Lord Pierpont publishes the song we now call Jingle Bells.</div>
+</section>
+<section class="block">
+<h2 class="words">A few wishes for you</h2>
+<p id="type"></p>
+</section>
+<section class="block">
+<h2 class="words">Keep a little of this magic all year</h2>
+<p class="reveal">Call someone you miss. Share the last slice. Say thank you out loud. The lights come down in January, but those things can stay.</p>
+</section>
+</div>
+</main>
+<footer>Made with warmth, wonder and a little festive sparkle.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let letter=0;
+document.querySelectorAll(".typed").forEach(el=>{el.innerHTML=el.textContent.split(" ").map(word=>`<span style="display:inline-block">${[...word].map(c=>`<span class="ch" style="--i:${letter++}">${c}</span>`).join("")}</span>`).join(" ")});
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const target=Date.parse("2026-12-25T00:00:00+05:30");
+const preview=new URLSearchParams(location.search).has("preview");
+let ready=false,opened=false;
+
+function tick(){
+  const left=preview?0:Math.max(0,target-Date.now());
+  [["d",86400000,1e9],["h",3600000,24],["m",60000,60],["s",1000,60]].forEach(([id,u,mod])=>$(id).textContent=String(Math.floor(left/u)%mod).padStart(2,"0"));
+  if(!left&&!ready){ready=true;$("title").textContent="Tap your present";$("status").textContent="It's Christmas. Go on, open it.";}
+}
+tick();setInterval(tick,1000);
+
+const fx=$("fx"),c=fx.getContext("2d");
+const flakes=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.5+.5}));
+let sparks=[];
+$("box").onclick=()=>{
+  const b=$("box");
+  if(!ready){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("status").textContent="Not yet. No peeking!";return;}
+  if(opened)return;
+  opened=true;b.classList.add("open");$("title").textContent="Merry Christmas";$("wait").style.display="none";$("wish").classList.add("show");document.querySelector(".panel").classList.add("opened");$("after").hidden=false;type();
+  const r=b.getBoundingClientRect();
+  if(!calm)for(let i=0;i<180;i++)sparks.push({x:r.x+r.width/2,y:r.y+r.height/2,vx:(Math.random()-.5)*11,vy:-Math.random()*13,life:1,h:[45,0,140][i%3]});
+};
+
+const trees=[...document.querySelectorAll(".tree")];
+function size(el){const d=devicePixelRatio||1,w=el.clientWidth*d,h=el.clientHeight*d;if(el.width!==w||el.height!==h){el.width=w;el.height=h}const x=el.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,el.clientWidth,el.clientHeight);return x}
+function dot(x,px,py,r,col,glow){x.fillStyle=col;x.shadowColor=col;x.shadowBlur=glow;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+function frame(t){
+  size(fx);
+  flakes.forEach(f=>{if(!calm)f.y=(f.y+f.r*.0004)%1;dot(c,f.x*innerWidth+Math.sin(t/1500+f.y*9)*18,f.y*innerHeight,f.r,"#ffffffbb",4)});
+  sparks=sparks.filter(p=>p.life>0);
+  sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.life-=.008;dot(c,p.x,p.y,3*p.life,`hsl(${p.h} 90% 68%)`,12)});
+  trees.forEach((el,k)=>{
+    const x=size(el),W=el.clientWidth,H=el.clientHeight,turn=calm?0:t/2500*(k?-1:1);
+    const pts=[];
+    for(let i=0;i<420;i++){const p=i/420,a=i*.55+turn,R=(p*.9+.04)*Math.min(W*.45,110)*(1-(i%70)/260);pts.push({x:W/2+Math.cos(a)*R,y:30+p*(H-60)+Math.sin(a)*R*.25,z:Math.sin(a),i})}
+    pts.sort((a,b)=>a.z-b.z).forEach(p=>{const light=p.i%11===0;x.globalAlpha=.55+(p.z+1)*.22;dot(x,p.x,p.y,light?3.5:2.3,light?["#ffd36e","#ff5a6e","#8fd8ff"][p.i%3]:"#3fae72",light?14+Math.sin(t/300+p.i)*8:0)});
+    x.globalAlpha=1;x.fillStyle="#ffe39a";x.shadowColor="#ffd36e";x.shadowBlur=25;x.font="34px serif";x.textAlign="center";x.fillText("★",W/2,34);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+document.querySelectorAll(".trad").forEach(el=>{
+  el.onpointermove=e=>{if(calm)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.x)/r.width-.5,y=(e.clientY-r.y)/r.height-.5;el.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) translateZ(20px)`;el.style.boxShadow="0 0 40px #f4d79a44"};
+  el.onpointerleave=()=>{el.style.transform=el.style.boxShadow=""};
+});
+
+
+document.querySelectorAll(".words").forEach(h=>{h.innerHTML=h.textContent.split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(" ")});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll(".words,.reveal,.trad h3").forEach(el=>io.observe(el));
+const wishes=["May your home be warm and your heart light.","May you laugh until your cheeks hurt.","May the new year be gentle with you."];
+let w=0,n=0,dir=1;
+function type(){
+  const el=$("type");
+  if(calm){el.textContent=wishes.join(" ");return}
+  n+=dir;el.textContent=wishes[w].slice(0,n);
+  let wait=dir>0?65:28;
+  if(n===wishes[w].length){dir=-1;wait=2000}
+  else if(n===0){dir=1;w=(w+1)%wishes.length;wait=400}
+  setTimeout(type,wait);
+}
+</script>
+</body>
+</html>
